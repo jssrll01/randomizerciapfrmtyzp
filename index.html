@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Randomizer</title>
+    <meta name="description" content="Randomizer is a fair random picker. Build lists, spin the wheel and pick a winner." />
+    <meta name="theme-color" content="#f6f6f3" id="meta-theme-color" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Randomizer" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <script>
+      (function () {
+        try {
+          var t = 'system';
+          var raw = localStorage.getItem('randomizer:v1:settings');
+          if (raw) { var p = JSON.parse(raw); if (p && p.data && p.data.theme) t = p.data.theme; }
+          var dark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html, body { margin: 0; height: 100%; background: #f6f6f3; }
+      html[data-theme="dark"], html[data-theme="dark"] body { background: #101211; }
+      #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #4b4f4d; }
+      html[data-theme="dark"] #splash { color: #b5bbb8; }
+      #splash svg { width: 84px; height: 84px; border-radius: 20px; animation: splash-pop 1.6s ease-in-out infinite; }
+      #splash b { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
+      @keyframes splash-pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+      @media (prefers-reduced-motion: reduce) { #splash svg { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="splash" role="status" aria-label="Loading Randomizer">
+        <svg viewBox="0 0 512 512" aria-hidden="true">
+          <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
+          <rect width="512" height="512" rx="113" fill="url(#sg)"/>
+          <circle cx="256" cy="286.72" r="115.84" fill="#fff" fill-opacity=".14"/>
+          <circle cx="256" cy="286.72" r="125.44" fill="none" stroke="#fff" stroke-width="38.4"/>
+          <circle cx="256" cy="286.72" r="33.28" fill="#fff"/>
+          <polygon points="215.04,76.8 296.96,76.8 256,171.52" fill="#fff"/>
+        </svg>
+        <b>Randomizer</b>
+      </div>
+    </div>
+    <noscript>Randomizer needs JavaScript to run. Please enable it and reload.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
